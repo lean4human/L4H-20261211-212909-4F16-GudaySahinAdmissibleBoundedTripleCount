@@ -9,5 +9,34 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261211-212909-4F16-GudaySahinAdmissibleBoundedTripleCount",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For every nonnegative integer $m$ and every $d\\in\\{0,3,\\ldots,3m\\}$, the conjecture asserts\n$$\n\\mathcal{A}_d=w_{3,m}(d)-\\frac{w^*_{3,m}(d)}{2},\n$$\nor equivalently,\n$$\n\\mathcal{A}_d=\\overline{w}_{3,m}(d)+\\frac{w^*_{3,m}(d)}{2}.\n$$",
+          "title": "Güday–Sahin Conjecture 2 on admissible terms from bounded ordered triples",
+          "value": "The identities would express the number of terms that pass the residue restrictions in terms of the total bounded partition count and the count with pairwise distinct entries."
+        },
+        "zh": {
+          "statement": "猜想断言，对每个非负整数 $m$ 和每个 $d\\in\\{0,3,\\ldots,3m\\}$，都有\n$$\n\\mathcal{A}_d=w_{3,m}(d)-\\frac{w^*_{3,m}(d)}{2},\n$$\n等价地，\n$$\n\\mathcal{A}_d=\\overline{w}_{3,m}(d)+\\frac{w^*_{3,m}(d)}{2}.\n$$",
+          "title": "Güday–Sahin 关于有界有序三元组允许项计数的猜想二",
+          "value": "这两个等式若成立，就能用有界有序分拆的总数与分量两两不同的分拆数表示满足同余限制的允许项数。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Emre Güday",
+          "Murat Sahin"
+        ],
+        "locator": "Conjecture Two on printed page 18, with the partition definitions on page 16 and Equation Thirteen and Example Five on pages 17 and 18.",
+        "path": "README.md",
+        "prior_credit": "Emre Güday and Murat Sahin proposed the counting identities and illustrated the count for the bound four in Example Five.",
+        "revision": "07232f9bd7a9f6552a9283cf9e9b33d11dbce5f2",
+        "sha256": "773185f0a142aa0ec10abc6e712aecf4464faf04fe45d07ed9a7e62220356fac"
+      },
+      "state": "preparing",
+      "target_digest": "1835e254871e4bee592d56c4c160d3b1309cd1ed0f7cae82c6797863b815289e"
+    }
+  }
 }
