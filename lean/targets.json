@@ -24,6 +24,30 @@
           "value": "这两个等式若成立，就能用有界有序分拆的总数与分量两两不同的分拆数表示满足同余限制的允许项数。"
         }
       },
+      "review": {
+        "boundary_cases": "The degree range includes both endpoints. The all-zero and all-bound triples are respectively the unique partitions at those endpoints and both are admissible.",
+        "correspondence": {
+          "conclusion": "The paper expresses the admissible count as the total less half of the starred count, or as the barred count plus half of the starred count.",
+          "correspondence": "Ordered finite coordinates encode the three positions, filters implement the sum, distinctness and residue tests, and the target states the doubled form of the counting identity.",
+          "definitions": "The total is the number of bounded ordered triples with the specified sum. The starred count selects pairwise distinct entries, and the barred count selects its complement.",
+          "hypotheses": "The bound is nonnegative. The degree is a nonnegative multiple of three at most three times the bound. The two residue exclusions both apply in selecting admissible triples.",
+          "reviewer": "site-review-KBtAnwS6BfDVeQp1a14-y0g0qarAlWTSUrjq5WaAma8",
+          "scope": "The target addresses the count of formal coefficient terms by lag positions in the period-three setting of Conjecture Two.",
+          "source_statement": "Conjecture Two in the journal version on page eighteen asks for the admissible term count at every degree in the displayed progression."
+        },
+        "dependencies": "The Lean statement uses Mathlib finite sets, bounded indices and natural number arithmetic. Its reading uses the partition definitions, Equation Thirteen and the positional convention illustrated in Example Five.",
+        "domains": "All outer variables and finite counts are natural numbers. Each finite coordinate represents one integer from zero through the bound.",
+        "evidence": {
+          "audit_sha256": "3dc7cc5d97fdfbebbd86f09b5a101b1379391508b23ef12d8341b8e257bbb8ce",
+          "owner_pull_request": 1,
+          "proposal_sha256": "bcfa67bfecd6f2e7e4ed2b02c6f3430b4008df4228c603417299fb12921aa11a"
+        },
+        "nonvacuity": "For each allowed degree the constant triple with entries equal to one third of the degree lies within the bounds and satisfies both residue exclusions.",
+        "preparer": "site-publication-07232f9bd7a9f6552a9283cf9e9b33d11dbce5f2",
+        "reviewer": "site-review-KBtAnwS6BfDVeQp1a14-y0g0qarAlWTSUrjq5WaAma8",
+        "source_sha256": "773185f0a142aa0ec10abc6e712aecf4464faf04fe45d07ed9a7e62220356fac",
+        "target_digest": "1835e254871e4bee592d56c4c160d3b1309cd1ed0f7cae82c6797863b815289e"
+      },
       "source": {
         "authors": [
           "Emre Güday",
@@ -35,7 +59,7 @@
         "revision": "07232f9bd7a9f6552a9283cf9e9b33d11dbce5f2",
         "sha256": "773185f0a142aa0ec10abc6e712aecf4464faf04fe45d07ed9a7e62220356fac"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "1835e254871e4bee592d56c4c160d3b1309cd1ed0f7cae82c6797863b815289e"
     }
   }
