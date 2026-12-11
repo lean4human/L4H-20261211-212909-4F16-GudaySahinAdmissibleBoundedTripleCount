@@ -1,0 +1,106 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For every nonnegative integer $m$ and every $d\\in\\{0,3,\\ldots,3m\\}$, the conjecture asserts",
+      "id": "degree-domain",
+      "lean_fragment": "∀ m d : ℕ, d ≤ 3 * m → d % 3 = 0 →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let $w_{3,m}(d)$ count all ordered triples $(d_1,d_2,d_3)$ of integers with $0\\le d_1,d_2,d_3\\le m$ and $d_1+d_2+d_3=d$.",
+      "id": "bounded-ordered-triples",
+      "lean_fragment": "(Finset.univ : Finset (Fin (m + 1) × Fin (m + 1) × Fin (m + 1))).filter fun triple =>\n        triple.1.val + triple.2.1.val + triple.2.2.val = d",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let $w^*_{3,m}(d)$ count the triples whose three entries are pairwise distinct, and let $\\overline{w}_{3,m}(d)$ count those with at least two equal entries.",
+      "id": "distinctness-counts",
+      "lean_fragment": "let distinct := partitions.filter fun triple =>\n      triple.1 ≠ triple.2.1 ∧ triple.1 ≠ triple.2.2 ∧ triple.2.1 ≠ triple.2.2",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A bounded ordered triple of sum $d$ is admissible precisely when it satisfies both incongruences in Equation (13).\n$$\nd_2\\not\\equiv d_1+1\\pmod 3\n\\qquad\\text{and}\\qquad\nd_3\\not\\equiv d_1+2\\pmod 3.\n$$",
+      "id": "residue-filter",
+      "lean_fragment": "let admissible := partitions.filter fun triple =>\n      triple.2.1.val % 3 ≠ (triple.1.val + 1) % 3 ∧\n      triple.2.2.val % 3 ≠ (triple.1.val + 2) % 3",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Write $\\mathcal{A}_d$ for the number of admissible terms. As in Example 5, each admissible ordered triple contributes one term $a_{0,d_1}a_{1,d_2}a_{2,d_3}$. Terms with equal numerical products are still counted at their separate positions.",
+      "id": "formal-term-count",
+      "lean_fragment": "let admissible := partitions.filter fun triple =>\n      triple.2.1.val % 3 ≠ (triple.1.val + 1) % 3 ∧\n      triple.2.2.val % 3 ≠ (triple.1.val + 2) % 3\n    2 * admissible.card + distinct.card = 2 * partitions.card",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$\n\\mathcal{A}_d=w_{3,m}(d)-\\frac{w^*_{3,m}(d)}{2},\n$$\nor equivalently,\n$$\n\\mathcal{A}_d=\\overline{w}_{3,m}(d)+\\frac{w^*_{3,m}(d)}{2}.\n$$",
+      "id": "counting-identity",
+      "lean_fragment": "2 * admissible.card + distinct.card = 2 * partitions.card",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-07232f9bd7a9f6552a9283cf9e9b33d11dbce5f2",
+  "reading": {
+    "en": {
+      "contribution": "The formalization represents each bounded entry by a finite coordinate and counts admissible triples in the finite set of partitions. Doubling the proposed identity expresses the equality using natural number arithmetic.",
+      "credit": "Emre Güday and Murat Sahin proposed the counting identities in their 2026 Integers article and illustrated the counting convention in Example Five.",
+      "motivation": "In period three, two residue restrictions select the ordered triples contributing terms to a recurrence coefficient. The conjecture connects that count to ordered partitions with bounded entries.",
+      "statement": "For every nonnegative integer $m$ and every $d\\in\\{0,3,\\ldots,3m\\}$, the conjecture asserts\n$$\n\\mathcal{A}_d=w_{3,m}(d)-\\frac{w^*_{3,m}(d)}{2},\n$$\nor equivalently,\n$$\n\\mathcal{A}_d=\\overline{w}_{3,m}(d)+\\frac{w^*_{3,m}(d)}{2}.\n$$",
+      "title": "Güday–Sahin Conjecture 2 on admissible terms from bounded ordered triples"
+    },
+    "zh": {
+      "contribution": "形式化用有限类型表示有界分量，在和固定的有序三元组中筛选并计数。将猜想的等式两边乘以二后，可以直接用自然数算术表述。",
+      "credit": "Emre Güday 与 Murat Sahin 在二〇二六年发表于 Integers 的论文中提出这组计数等式，并在例五中说明计数方式。",
+      "motivation": "周期为三时，两个同余限制决定哪些有序三元组为递推系数贡献一项。猜想把允许项数与有界有序分拆的计数联系起来。",
+      "statement": "猜想断言，对每个非负整数 $m$ 和每个 $d\\in\\{0,3,\\ldots,3m\\}$，都有\n$$\n\\mathcal{A}_d=w_{3,m}(d)-\\frac{w^*_{3,m}(d)}{2},\n$$\n等价地，\n$$\n\\mathcal{A}_d=\\overline{w}_{3,m}(d)+\\frac{w^*_{3,m}(d)}{2}.\n$$",
+      "title": "Güday–Sahin 关于有界有序三元组允许项计数的猜想二"
+    }
+  },
+  "repository": "lean4human/L4H-20261211-212909-4F16-GudaySahinAdmissibleBoundedTripleCount",
+  "review_scope": {
+    "boundary_cases": "The degree range includes both endpoints. The all-zero and all-bound triples are respectively the unique partitions at those endpoints and both are admissible.",
+    "correspondence": {
+      "conclusion": "The paper expresses the admissible count as the total less half of the starred count, or as the barred count plus half of the starred count.",
+      "correspondence": "Ordered finite coordinates encode the three positions, filters implement the sum, distinctness and residue tests, and the target states the doubled form of the counting identity.",
+      "definitions": "The total is the number of bounded ordered triples with the specified sum. The starred count selects pairwise distinct entries, and the barred count selects its complement.",
+      "hypotheses": "The bound is nonnegative. The degree is a nonnegative multiple of three at most three times the bound. The two residue exclusions both apply in selecting admissible triples.",
+      "reviewer": "site-review-KBtAnwS6BfDVeQp1a14-y0g0qarAlWTSUrjq5WaAma8",
+      "scope": "The target addresses the count of formal coefficient terms by lag positions in the period-three setting of Conjecture Two.",
+      "source_statement": "Conjecture Two in the journal version on page eighteen asks for the admissible term count at every degree in the displayed progression."
+    },
+    "dependencies": "The Lean statement uses Mathlib finite sets, bounded indices and natural number arithmetic. Its reading uses the partition definitions, Equation Thirteen and the positional convention illustrated in Example Five.",
+    "domains": "All outer variables and finite counts are natural numbers. Each finite coordinate represents one integer from zero through the bound.",
+    "nonvacuity": "For each allowed degree the constant triple with entries equal to one third of the degree lies within the bounds and satisfies both residue exclusions.",
+    "preparer": "site-publication-07232f9bd7a9f6552a9283cf9e9b33d11dbce5f2",
+    "reviewer": "site-review-KBtAnwS6BfDVeQp1a14-y0g0qarAlWTSUrjq5WaAma8",
+    "source_sha256": "773185f0a142aa0ec10abc6e712aecf4464faf04fe45d07ed9a7e62220356fac",
+    "target_digest": "1835e254871e4bee592d56c4c160d3b1309cd1ed0f7cae82c6797863b815289e"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Emre Güday",
+      "Murat Sahin"
+    ],
+    "locator": "Conjecture Two on printed page 18, with the partition definitions on page 16 and Equation Thirteen and Example Five on pages 17 and 18.",
+    "path": "README.md",
+    "prior_credit": "Emre Güday and Murat Sahin proposed the counting identities and illustrated the count for the bound four in Example Five.",
+    "revision": "07232f9bd7a9f6552a9283cf9e9b33d11dbce5f2",
+    "sha256": "773185f0a142aa0ec10abc6e712aecf4464faf04fe45d07ed9a7e62220356fac"
+  },
+  "source_digest": "773185f0a142aa0ec10abc6e712aecf4464faf04fe45d07ed9a7e62220356fac",
+  "sources": {
+    "README.md": {
+      "sha256": "773185f0a142aa0ec10abc6e712aecf4464faf04fe45d07ed9a7e62220356fac"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop :=\n  ∀ m d : ℕ, d ≤ 3 * m → d % 3 = 0 →\n    let partitions :=\n      (Finset.univ : Finset (Fin (m + 1) × Fin (m + 1) × Fin (m + 1))).filter fun triple =>\n        triple.1.val + triple.2.1.val + triple.2.2.val = d\n    let distinct := partitions.filter fun triple =>\n      triple.1 ≠ triple.2.1 ∧ triple.1 ≠ triple.2.2 ∧ triple.2.1 ≠ triple.2.2\n    let admissible := partitions.filter fun triple =>\n      triple.2.1.val % 3 ≠ (triple.1.val + 1) % 3 ∧\n      triple.2.2.val % 3 ≠ (triple.1.val + 2) % 3\n    2 * admissible.card + distinct.card = 2 * partitions.card\n",
+    "state": "preparing",
+    "target_digest": "1835e254871e4bee592d56c4c160d3b1309cd1ed0f7cae82c6797863b815289e"
+  },
+  "target_id": "proposition"
+}

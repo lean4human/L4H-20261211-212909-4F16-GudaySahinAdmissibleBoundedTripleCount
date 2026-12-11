@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Degree zero and degree three times the bound are included. At bound zero they coincide and are the single eligible degree.",
+      "clause": "degree-domain",
+      "conclusion": "At every qualifying degree the body requires the conjectured equality for that bound and degree.",
+      "definitions": "The displayed progression consists of multiples of three from zero through three times the bound, with both endpoints included.",
+      "dependencies": "Membership in the progression is expressed by natural number order and remainder, using the same unit step of three as the paper.",
+      "hypotheses": "The natural number types enforce nonnegativity. The inequality and zero remainder together enforce membership in the progression.",
+      "nonvacuity": "Degree zero is available for every nonnegative bound, and degree three is also available for any bound of at least one.",
+      "quantifiers": "The opening sentence universally quantifies the nonnegative bound and each degree in the indicated progression.",
+      "scope_and_credit": "The degree range comes from Conjecture Two on page eighteen. The nonnegative bound follows the partition setting on page sixteen.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "All entries are zero at degree zero, and all entries equal the bound at the largest eligible degree.",
+      "clause": "bounded-ordered-triples",
+      "conclusion": "The cardinality of the resulting finite set gives the total ordered partition count used on the right side of the conjecture.",
+      "definitions": "Each finite coordinate has value from zero through the bound. The three coordinates represent the first, second and third parts.",
+      "dependencies": "The inclusive upper bound is expressed by taking the finite type of size one more than the bound. Ordered products preserve coordinate positions.",
+      "hypotheses": "The first filter imposes the single stated equation equating the sum of the three values with the fixed degree.",
+      "nonvacuity": "For every allowed degree, each entry can be chosen as one third of the degree, which lies within the bound.",
+      "quantifiers": "For every allowed bound and degree, the finite universe runs through all three ordered choices of bounded coordinates.",
+      "scope_and_credit": "The count specializes the page sixteen partition definition to three parts. The degree zero case is explicit on pages seventeen and eighteen.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The unique constant triple at either endpoint contributes to the total and the barred count, and the starred count is zero there.",
+      "clause": "distinctness-counts",
+      "conclusion": "The distinguished cardinality is the starred count. Subtracting it from the total gives the barred count appearing in the second printed identity.",
+      "definitions": "The three inequalities enforce pairwise distinct entries. Their complement among the partitions has at least one equal pair.",
+      "dependencies": "Equality of finite coordinates is equivalent to equality of their bounded integer values. These two classes partition a finite set.",
+      "hypotheses": "The distinct filter inherits the entry bounds and fixed sum from the partition set, with all three inequalities imposed together.",
+      "nonvacuity": "At bound two and degree three, the permutations of zero, one and two form a nonempty distinct class, and the all-ones triple is in its complement.",
+      "quantifiers": "The distinctness test ranges over every ordered triple already selected for the given bound and degree.",
+      "scope_and_credit": "Page sixteen supplies the ordered distinct and nondistinct definitions that are used in both identities on page eighteen.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Every constant triple obeys both incongruences because each offset is nonzero modulo three.",
+      "clause": "residue-filter",
+      "conclusion": "The finite filter keeps exactly the members of the paper's set of admissible bounded index triples.",
+      "definitions": "The second coordinate is compared with the first plus one, and the third with the first plus two, using residues modulo three throughout.",
+      "dependencies": "Reduction modulo three commutes with adding either offset, so remaindering the first coordinate before the addition gives the same comparisons.",
+      "hypotheses": "Both incongruences must hold for admissibility, and the filter starts with triples that have the required sum and coordinate bounds.",
+      "nonvacuity": "At bound two and degree three, the ordered triple zero, two, one passes both tests while zero, one, two fails them.",
+      "quantifiers": "Each candidate partition determines one first-coordinate residue among zero, one and two. Both offsets are tested for that residue.",
+      "scope_and_credit": "Equation Thirteen on page seventeen gives the two offsets explicitly. The indexed condition in Conjecture Two on page eighteen is the same test.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At degree zero the sole all-zero triple contributes one term, consistently with the paper's first list in Example Five.",
+      "clause": "formal-term-count",
+      "conclusion": "The finite set cardinality counts the admissible formal coefficient terms by their ordered index positions.",
+      "definitions": "The three factor positions are indexed by rows zero, one and two in the paper, and the corresponding lags are the triple entries.",
+      "dependencies": "The cardinality uses ordered indices and therefore depends only on the bound, degree and residue filter. It is independent of coefficient evaluations.",
+      "hypotheses": "A term contributes precisely when its triple lies in the bounded sum set and passes both residue tests.",
+      "nonvacuity": "Example Five lists multiple admissible ordered triples at degree three, displaying separate term positions in the coefficient count.",
+      "quantifiers": "For each eligible bound and degree, every admissible ordered triple supplies one term indexed by the same three ordered lag choices.",
+      "scope_and_credit": "Page seventeen calls this the number of terms composing the coefficient and lists triples in Example Five. Page eighteen writes the same terms as indexed products.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At each endpoint the total and admissible counts are one and the starred count is zero, so the doubled identity is defined there.",
+      "clause": "counting-identity",
+      "conclusion": "Doubling the printed subtraction identity and moving the starred count to the left gives exactly the Lean equality. The barred form follows by complementarity.",
+      "definitions": "The three cardinalities in Lean denote the admissible, starred and total counts respectively. The barred count is the complementary count.",
+      "dependencies": "The doubled equality is equivalent to the printed arithmetic. The even starred count makes the half integral, and the total bounds it from above.",
+      "hypotheses": "The count definitions ensure the starred count is at most the total. Each class of permutations of three distinct entries contains six triples.",
+      "nonvacuity": "Interior degrees include both distinct and repeated entries, so the equality compares separate counts even when the endpoint counts agree.",
+      "quantifiers": "The doubled equation is required at each bound and degree in the universal statement.",
+      "scope_and_credit": "Page eighteen presents the two equalities as equivalent forms of one conjecture, with the overbar on the first term of the addition form.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "bcfa67bfecd6f2e7e4ed2b02c6f3430b4008df4228c603417299fb12921aa11a",
+  "repository": "lean4human/L4H-20261211-212909-4F16-GudaySahinAdmissibleBoundedTripleCount",
+  "reviewer_operation": "site-review-KBtAnwS6BfDVeQp1a14-y0g0qarAlWTSUrjq5WaAma8",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The journal article explicitly proposes Conjecture Two on page eighteen. The adjacent definitions and Example Five give the bounded ordered partitions, the distinct and nondistinct classes, and the positional count of formal terms. Equation Thirteen supplies both residue exclusions. The six clauses account for the full degree range, the partition universe, both counting classes, admissibility, the meaning of a coefficient term, and both displayed forms of the assertion. The source explicitly includes degree zero despite the introductory partition convention, and the frozen target keeps that endpoint. Complementarity and doubling give the exact equality on natural number cardinalities.",
+  "source_digest": "773185f0a142aa0ec10abc6e712aecf4464faf04fe45d07ed9a7e62220356fac",
+  "target_id": "proposition"
+}
